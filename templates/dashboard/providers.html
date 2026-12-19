@@ -1,0 +1,10 @@
+{% extends "dashboard/admin_base.html" %}
+{% block title %}Providers – ServiCon{% endblock %}
+{% block panel %}
+<h1 class="h3 fw-bold mb-3">Service providers</h1>
+<div class="sc-panel w-100 p-0 overflow-hidden" style="max-width:none"><div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Business</th><th>Owner</th><th>City</th><th>Services</th><th>Bookings</th><th>Verified</th><th></th></tr></thead>
+{% for p in providers %}<tr><td class="fw-semibold">{{ p.business_name }}</td><td>{{ p.user.display_name }}</td><td>{{ p.city|default:"–" }}</td><td>{{ p.n_services }}</td><td>{{ p.n_bookings }}</td>
+<td>{% if p.is_verified %}<span class="badge bg-success-subtle text-success">Verified</span>{% else %}<span class="badge bg-warning-subtle text-warning-emphasis">Pending</span>{% endif %}</td>
+<td class="text-end"><form method="post" action="{% url 'dashboard:provider_verify' p.pk %}">{% csrf_token %}<button class="btn btn-sm btn-sc-soft">{% if p.is_verified %}Remove badge{% else %}Verify{% endif %}</button></form></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center text-muted py-4">No providers yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

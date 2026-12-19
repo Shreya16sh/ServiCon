@@ -1,0 +1,25 @@
+{% extends "dashboard/admin_base.html" %}
+{% block title %}Admin dashboard – ServiCon{% endblock %}
+{% block panel %}
+<h1 class="h3 fw-bold mb-4">Platform overview</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-people" value=customers label="Customers" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-person-badge" value=providers label="Providers" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-grid" value=services label="Services" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-calendar-check" value=s.total label="Bookings" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-hourglass-split" value=s.status.pending label="Pending" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-check2-all" value=s.status.completed label="Completed" %}</div>
+  <div class="col-6 col-xl-3 col-xxl">{% include "partials/stat.html" with icon="bi-currency-rupee" value=s.revenue|floatformat:"0" label="Completed value" %}</div>
+</div>
+{% if unverified %}<div class="alert alert-warning"><i class="bi bi-exclamation-triangle"></i> {{ unverified }} provider{{ unverified|pluralize }} waiting for verification. <a href="{% url 'dashboard:providers' %}">Review</a></div>{% endif %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-4"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Bookings by status</h2><div class="sc-chart"><canvas data-key="status" data-type="doughnut"></canvas></div></div></div>
+  <div class="col-lg-8"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Bookings per month</h2><div class="sc-chart"><canvas data-key="monthly" data-type="line"></canvas></div></div></div>
+  <div class="col-lg-12"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Demand by category</h2><div class="sc-chart"><canvas data-key="category" data-type="bar"></canvas></div></div></div>
+</div>
+<div class="row g-4"><div class="col-lg-7"><div class="sc-panel w-100" style="max-width:none"><h2 class="h5 fw-bold">Recent bookings</h2>
+  <div class="table-responsive"><table class="table align-middle mb-0"><tbody>{% for b in recent %}<tr><td><a class="text-decoration-none fw-semibold" href="{% url 'bookings:detail' b.pk %}">#{{ b.pk }}</a></td><td>{{ b.service.title|truncatechars:30 }}</td><td class="small text-muted">{{ b.customer.username }}</td><td><span class="badge {{ b.badge_class }}">{{ b.get_status_display }}</span></td></tr>{% endfor %}</tbody></table></div></div></div>
+  <div class="col-lg-5">{% include "partials/insights.html" %}</div></div>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}{% include "partials/chart_scripts.html" %}{% endblock %}

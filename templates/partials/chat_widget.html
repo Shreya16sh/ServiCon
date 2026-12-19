@@ -1,0 +1,13 @@
+<div id="sc-chat" data-url="{% url 'ai:chat' %}">
+  <div class="sc-chat-panel" role="dialog" aria-label="ServiCon assistant">
+    <div class="sc-chat-head"><span><i class="bi bi-stars"></i> ServiCon assistant</span><button class="btn-close btn-close-white sc-chat-close" aria-label="Close"></button></div>
+    <div class="sc-chat-log"></div>
+    <div class="sc-chat-quick">
+      <button type="button" data-q="Find an electrician in Bareilly">Electrician</button>
+      <button type="button" data-q="Cleaning under 3000">Cleaning</button>
+      <button type="button" data-q="How do I book?">How to book</button>
+    </div>
+    <form>{% csrf_token %}<input type="text" class="form-control form-control-sm" placeholder="Ask anything…" maxlength="500" aria-label="Message" autocomplete="off"><button class="btn btn-sc btn-sm"><i class="bi bi-send"></i></button></form>
+  </div>
+  <button class="sc-chat-fab" aria-label="Open assistant"><i class="bi bi-chat-dots-fill"></i></button>
+</div>

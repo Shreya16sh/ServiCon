@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Book {{ service.title }} – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4"><div class="row g-4 justify-content-center">
+  <div class="col-lg-6"><div class="sc-panel w-100" style="max-width:none">
+    <h1 class="h4 fw-bold mb-4">Request a booking</h1>
+    <form method="post" novalidate>{% csrf_token %}{% include "partials/form_fields.html" %}
+      <div class="d-flex gap-2"><button class="btn btn-sc px-4">Send request</button><a class="btn btn-sc-soft" href="{% url 'services:detail' service.pk %}">Cancel</a></div>
+    </form></div></div>
+  <div class="col-lg-4"><div class="sc-panel w-100" style="max-width:none">
+    <span class="sc-chip ms-0">{{ service.category.name }}</span><h2 class="h6 fw-bold mt-2">{{ service.title }}</h2>
+    <div class="small text-muted">{{ service.provider.business_name }} · {{ service.location }}</div><hr>
+    <div class="d-flex justify-content-between"><span>Starting price</span><strong>₹{{ service.price|floatformat:"-0" }}</strong></div>
+    <p class="small text-muted mt-3 mb-0">The provider will accept or decline. You only pay after the job is done.</p></div></div>
+</div></div>
+{% endblock %}

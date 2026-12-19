@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container sc-auth"><div class="sc-panel">
+  <h1 class="h4 fw-bold">Delete “{{ service.title }}”?</h1>
+  <p class="text-muted">This removes the listing permanently.</p>
+  <form method="post">{% csrf_token %}<button class="btn btn-danger">Delete service</button> <a href="{% url 'services:my_services' %}" class="btn btn-sc-soft">Keep it</a></form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Booking #{{ b.pk }} – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4" style="max-width:860px">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 fw-bold mb-0">Booking #{{ b.pk }}</h1><span class="badge fs-6 {{ b.badge_class }}">{{ b.get_status_display }}</span></div>
+  <div class="sc-panel w-100 mb-4" style="max-width:none">
+    {% if steps %}<div class="sc-track">{% for st in steps %}<div class="sc-step {% if st.done %}done{% endif %} {% if st.current %}current{% endif %}"><div class="sc-dot">{% if st.done %}<i class="bi bi-check-lg"></i>{% endif %}</div>{{ st.label }}</div>{% endfor %}</div>
+    {% elif b.status == 'rejected' %}<div class="alert alert-danger mb-0">The provider declined this request. You can book another provider.</div>
+    {% else %}<div class="alert alert-secondary mb-0">This booking was cancelled.</div>{% endif %}
+  </div>
+  <div class="sc-panel w-100 mb-4" style="max-width:none"><div class="row g-3">
+    <div class="col-md-6"><div class="small text-muted">Service</div><a class="fw-bold text-decoration-none" href="{% url 'services:detail' b.service.pk %}">{{ b.service.title }}</a><div class="small">{{ b.service.provider.business_name }}</div></div>
+    <div class="col-md-6"><div class="small text-muted">When</div><div class="fw-bold">{{ b.scheduled_for|date:"D, d M Y, g:i A" }}</div></div>
+    <div class="col-md-6"><div class="small text-muted">Address</div><div style="white-space:pre-line">{{ b.address }}</div></div>
+    <div class="col-md-6"><div class="small text-muted">Price</div><div class="fw-bold">₹{{ b.price|floatformat:"-0" }}</div></div>
+    {% if b.notes %}<div class="col-12"><div class="small text-muted">Notes</div>{{ b.notes }}</div>{% endif %}
+    {% if is_provider %}<div class="col-12"><div class="small text-muted">Customer</div>{{ b.customer.display_name }}{% if b.customer.phone %} · {{ b.customer.phone }}{% endif %}</div>{% endif %}
+    {% if is_customer and b.service.provider.user.phone %}<div class="col-12"><div class="small text-muted">Provider contact</div>{{ b.service.provider.user.phone }}</div>{% endif %}
+  </div>
+  <hr class="my-4"><div class="d-flex flex-wrap gap-2">
+    {% if is_customer and b.can_cancel %}<form method="post" action="{% url 'bookings:cancel' b.pk %}" onsubmit="return confirm('Cancel this booking?')">{% csrf_token %}<button class="btn btn-outline-danger">Cancel booking</button></form>{% endif %}
+    {% if is_customer and b.can_review %}<a class="btn btn-sc" href="{% url 'reviews:create' b.pk %}">Rate this service</a>{% endif %}
+    {% if is_provider %}{% for action, label in b.provider_actions %}<form method="post" action="{% url 'bookings:action' b.pk %}">{% csrf_token %}<input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="from" value="detail"><button class="btn {% if action == 'reject' %}btn-outline-danger{% else %}btn-sc{% endif %}">{{ label }}</button></form>{% endfor %}{% endif %}
+    <a class="btn btn-sc-soft" href="{% if is_provider %}{% url 'bookings:requests' %}{% elif is_customer %}{% url 'bookings:mine' %}{% else %}{% url 'dashboard:bookings' %}{% endif %}">Back to list</a>
+  </div></div>
+  {% if b.review %}<div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Review</h2>{% include "partials/stars.html" with n=b.review.rating %}<p class="mb-0 mt-2">{{ b.review.comment|default:"No comment." }}</p></div>{% endif %}
+</div>
+{% endblock %}

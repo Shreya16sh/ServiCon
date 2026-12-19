@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My bookings – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4" style="max-width:960px">
+  <h1 class="h3 fw-bold mb-3">My bookings</h1>
+  <div class="sc-tabs">{% for key, label, n in tabs %}<a href="?status={{ key }}" class="{% if key == status %}active{% endif %}">{{ label }} ({{ n }})</a>{% endfor %}</div>
+  {% for b in bookings %}
+  <div class="sc-panel w-100 mb-3 d-flex flex-wrap justify-content-between gap-3" style="max-width:none">
+    <div><div class="fw-bold">{{ b.service.title }}</div><div class="small text-muted">{{ b.service.provider.business_name }} · {{ b.scheduled_for|date:"D, d M Y, g:i A" }}</div><div class="small text-muted">{{ b.address|truncatechars:70 }}</div></div>
+    <div class="text-end"><span class="badge {{ b.badge_class }}">{{ b.get_status_display }}</span><div class="fw-bold mt-1">₹{{ b.price|floatformat:"-0" }}</div>
+      <div class="d-flex gap-1 justify-content-end mt-2"><a class="btn btn-sm btn-sc-soft" href="{% url 'bookings:detail' b.pk %}">Track</a>
+        {% if b.can_review %}<a class="btn btn-sm btn-sc" href="{% url 'reviews:create' b.pk %}">Review</a>{% endif %}
+        {% if b.can_cancel %}<form method="post" action="{% url 'bookings:cancel' b.pk %}" onsubmit="return confirm('Cancel this booking?')">{% csrf_token %}<input type="hidden" name="from" value="list"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>{% endif %}</div></div>
+  </div>
+  {% empty %}<div class="sc-empty"><i class="bi bi-calendar-x"></i><p class="mb-2">No bookings here yet.</p><a href="{% url 'services:list' %}" class="btn btn-sc btn-sm">Find a service</a></div>{% endfor %}
+</div>
+{% endblock %}

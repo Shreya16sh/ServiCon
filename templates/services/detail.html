@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4">
+  <a href="{% url 'services:list' %}" class="text-decoration-none small text-muted"><i class="bi bi-arrow-left"></i> All services</a>
+  <div class="row g-4 mt-1">
+    <div class="col-lg-8">
+      <div class="sc-panel w-100 mb-4" style="max-width:none">
+        <span class="sc-chip ms-0">{{ service.category.name }}</span>
+        <h1 class="h2 fw-bold mt-2">{{ service.title }}</h1>
+        <p class="text-muted mb-1"><i class="bi bi-geo-alt"></i> {{ service.location }}</p>
+        {% if service.review_count %}<div>{% include "partials/stars.html" with n=service.avg_rating|floatformat:0 %} <strong>{{ service.avg_rating|floatformat:1 }}</strong> <span class="text-muted small">({{ service.review_count }} review{{ service.review_count|pluralize }})</span></div>{% endif %}
+        <hr><h2 class="h6 fw-bold">About this service</h2><p style="white-space:pre-line">{{ service.description }}</p>
+      </div>
+      <div class="sc-panel w-100" style="max-width:none">
+        <h2 class="h5 fw-bold mb-3">Customer reviews</h2>
+        {% for r in reviews %}
+          <div class="pb-3 mb-3 border-bottom">
+            <div class="d-flex justify-content-between align-items-center"><div>{% include "partials/stars.html" with n=r.rating %} <strong class="ms-1 small">{{ r.booking.customer.first_name|default:r.booking.customer.username }}</strong></div>
+            </div>
+            {% if r.comment %}<p class="mb-0 mt-1">{{ r.comment }}</p>{% endif %}
+            <div class="small text-muted mt-1">{{ r.created_at|date:"d M Y" }}</div>
+          </div>
+        {% empty %}<p class="text-muted mb-0">No reviews yet. Reviews appear after customers complete a booking.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="sc-panel w-100 position-sticky" style="top:90px;max-width:none">
+        <div class="text-muted small">Starting at</div><div class="display-6 fw-bold">₹{{ service.price|floatformat:"-0" }}</div><hr>
+        <div class="fw-bold">{{ service.provider.business_name }}{% if service.provider.is_verified %} <i class="bi bi-patch-check-fill text-sc"></i>{% endif %}</div>
+        <div class="small text-muted mb-2">{{ service.provider.experience_years }} yrs experience · {{ service.provider.city }}</div>
+        <p class="small">{{ service.provider.bio }}</p>
+        {% if service.provider.user.phone %}<div class="small mb-3"><i class="bi bi-telephone"></i> {{ service.provider.user.phone }}</div>{% endif %}
+        {% if not service.is_available %}<div class="alert alert-secondary small mb-0">Not taking bookings right now.</div>
+        {% elif user.is_authenticated and user.is_customer %}<a class="btn btn-sc w-100 py-2" href="{% url 'bookings:create' service.pk %}">Book this service</a>
+        {% elif not user.is_authenticated %}<a class="btn btn-sc w-100 py-2" href="{% url 'accounts:login' %}?next={{ request.path }}">Log in to book</a>
+        {% else %}<div class="alert alert-light border small mb-0">Switch to a customer account to book.</div>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% if related %}<h2 class="h4 fw-bold mt-5 mb-3">More in {{ service.category.name }}</h2>
+  <div class="row g-4">{% for s in related %}<div class="col-md-4">{% include "partials/service_card.html" %}</div>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

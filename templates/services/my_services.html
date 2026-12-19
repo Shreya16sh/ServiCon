@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}My services – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div><h1 class="h3 fw-bold mb-0">{{ profile.business_name }}</h1><span class="text-muted small">{{ services|length }} service{{ services|length|pluralize }} listed</span></div>
+    <div class="d-flex gap-2"><a href="{% url 'services:profile_edit' %}" class="btn btn-sc-soft">Edit profile</a><a href="{% url 'services:create' %}" class="btn btn-sc"><i class="bi bi-plus-lg"></i> Add service</a></div>
+  </div>
+  <div class="sc-panel w-100 p-0 overflow-hidden" style="max-width:none">
+    <div class="table-responsive"><table class="table align-middle mb-0">
+      <thead class="table-light"><tr><th>Service</th><th>Category</th><th>Price</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+      {% for s in services %}
+        <tr><td class="fw-semibold">{{ s.title }}</td><td>{{ s.category.name }}</td><td>₹{{ s.price|floatformat:"-0" }}</td>
+          <td>{% if s.is_available %}<span class="badge bg-success-subtle text-success">Available</span>{% else %}<span class="badge bg-secondary-subtle text-secondary">Paused</span>{% endif %}</td>
+          <td class="text-end"><a href="{% url 'services:update' s.pk %}" class="btn btn-sm btn-sc-soft">Edit</a>
+              <a href="{% url 'services:delete' s.pk %}" class="btn btn-sm btn-outline-danger">Delete</a></td></tr>
+      {% empty %}<tr><td colspan="5"><div class="sc-empty border-0"><p class="mb-2">You haven’t listed a service yet.</p><a href="{% url 'services:create' %}" class="btn btn-sc btn-sm">Add your first service</a></div></td></tr>{% endfor %}
+      </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

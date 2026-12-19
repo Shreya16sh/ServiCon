@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid"><div class="row">
+  <aside class="col-lg-2 sc-side">
+    {% with n=request.resolver_match.url_name %}
+    <a href="{% url 'dashboard:admin' %}" class="{% if n == 'admin' %}active{% endif %}"><i class="bi bi-speedometer2"></i> Overview</a>
+    <a href="{% url 'dashboard:reports' %}" class="{% if n == 'reports' %}active{% endif %}"><i class="bi bi-graph-up"></i> Reports</a>
+    <a href="{% url 'dashboard:bookings' %}" class="{% if n == 'bookings' %}active{% endif %}"><i class="bi bi-calendar-check"></i> Bookings</a>
+    <a href="{% url 'dashboard:users' %}" class="{% if n == 'users' %}active{% endif %}"><i class="bi bi-people"></i> Users</a>
+    <a href="{% url 'dashboard:providers' %}" class="{% if n == 'providers' %}active{% endif %}"><i class="bi bi-person-badge"></i> Providers</a>
+    <a href="{% url 'dashboard:categories' %}" class="{% if n == 'categories' %}active{% endif %}"><i class="bi bi-tags"></i> Categories</a>
+    <a href="{% url 'dashboard:reviews' %}" class="{% if n == 'reviews' %}active{% endif %}"><i class="bi bi-chat-square-text"></i> Reviews</a>
+    {% endwith %}
+  </aside>
+  <div class="col-lg-10 p-3 p-lg-4">{% block panel %}{% endblock %}</div>
+</div></div>
+{% endblock %}

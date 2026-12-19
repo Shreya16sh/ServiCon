@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Booking requests – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4" style="max-width:960px">
+  <h1 class="h3 fw-bold mb-3">Booking requests</h1>
+  <div class="sc-tabs">{% for key, label, n in tabs %}<a href="?status={{ key }}" class="{% if key == status %}active{% endif %}">{{ label }} ({{ n }})</a>{% endfor %}</div>
+  {% for b in bookings %}
+  <div class="sc-panel w-100 mb-3 d-flex flex-wrap justify-content-between gap-3" style="max-width:none">
+    <div><div class="fw-bold">{{ b.service.title }}</div><div class="small">{{ b.customer.display_name }}{% if b.customer.phone %} · {{ b.customer.phone }}{% endif %}</div>
+      <div class="small text-muted">{{ b.scheduled_for|date:"D, d M Y, g:i A" }} · {{ b.address|truncatechars:60 }}</div></div>
+    <div class="text-end"><span class="badge {{ b.badge_class }}">{{ b.get_status_display }}</span><div class="fw-bold mt-1">₹{{ b.price|floatformat:"-0" }}</div>
+      <div class="d-flex gap-1 justify-content-end mt-2 flex-wrap"><a class="btn btn-sm btn-sc-soft" href="{% url 'bookings:detail' b.pk %}">Details</a>
+        {% for action, label in b.provider_actions %}<form method="post" action="{% url 'bookings:action' b.pk %}">{% csrf_token %}<input type="hidden" name="action" value="{{ action }}"><button class="btn btn-sm {% if action == 'reject' %}btn-outline-danger{% else %}btn-sc{% endif %}">{{ label }}</button></form>{% endfor %}</div></div>
+  </div>
+  {% empty %}<div class="sc-empty"><i class="bi bi-inbox"></i><p class="mb-0">No requests in this view.</p></div>{% endfor %}
+</div>
+{% endblock %}

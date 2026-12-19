@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-auth"><div class="sc-panel" style="max-width:640px">
+  <h1 class="h4 fw-bold mb-4">{{ title }}</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for f in form %}
+      <div class="mb-3 {% if f.field.widget.input_type == 'checkbox' %}form-check form-switch{% endif %}">
+        {% if f.field.widget.input_type == 'checkbox' %}{{ f }}<label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+        {% else %}<label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
+        {% if f.help_text %}<div class="form-text">{{ f.help_text }}</div>{% endif %}
+        {% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+    <div class="d-flex gap-2 mt-4"><button class="btn btn-sc px-4">Save changes</button><a href="{% if cancel_url %}{{ cancel_url }}{% else %}{% url 'services:my_services' %}{% endif %}" class="btn btn-sc-soft">Cancel</a></div>
+  </form>
+</div></div>
+{% endblock %}

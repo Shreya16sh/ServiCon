@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Provider dashboard – ServiCon{% endblock %}
+{% block content %}
+<div class="container sc-section pt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div><h1 class="h3 fw-bold mb-0">{{ profile.business_name }}</h1><span class="text-muted small">{% if profile.is_verified %}<i class="bi bi-patch-check-fill text-sc"></i> Verified provider{% else %}Awaiting verification by admin{% endif %}</span></div>
+    <div class="d-flex gap-2 flex-wrap"><a href="{% url 'services:profile_edit' %}" class="btn btn-sc-soft">Edit profile</a><a href="{% url 'services:my_services' %}" class="btn btn-sc-soft">Manage services</a><a href="{% url 'services:create' %}" class="btn btn-sc"><i class="bi bi-plus-lg"></i> Add service</a></div></div>
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-grid" value=services_count label="Services" %}</div>
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-hourglass-split" value=s.status.pending label="Pending requests" %}</div>
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-check2" value=s.status.accepted label="Accepted" %}</div>
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-check2-all" value=s.status.completed label="Completed" %}</div>
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-currency-rupee" value=s.revenue|floatformat:"0" label="Earned" %}</div>
+    <div class="col-6 col-lg-2">{% include "partials/stat.html" with icon="bi-star" value=s.avg_rating|default:"–" label="Avg rating" %}</div>
+  </div>
+  <div class="row g-4 mb-4">
+    <div class="col-lg-12"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Bookings per month</h2><div class="sc-chart"><canvas data-key="monthly" data-type="line"></canvas></div></div></div>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-7"><div class="sc-panel w-100" style="max-width:none"><div class="d-flex justify-content-between"><h2 class="h5 fw-bold">Pending requests</h2><a class="small text-sc text-decoration-none" href="{% url 'bookings:requests' %}">All requests</a></div>
+      {% for b in pending %}<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 border-top"><div><a class="fw-semibold text-dark text-decoration-none" href="{% url 'bookings:detail' b.pk %}">{{ b.service.title }}</a><div class="small text-muted">{{ b.customer.display_name }} · {{ b.scheduled_for|date:"d M, g:i A" }}</div></div>
+        <div class="d-flex gap-1">{% for action, label in b.provider_actions %}<form method="post" action="{% url 'bookings:action' b.pk %}">{% csrf_token %}<input type="hidden" name="action" value="{{ action }}"><input type="hidden" name="from" value="dashboard"><button class="btn btn-sm {% if action == 'reject' %}btn-outline-danger{% else %}btn-sc{% endif %}">{{ label }}</button></form>{% endfor %}</div></div>
+      {% empty %}<p class="text-muted mb-0 pt-2">You're all caught up.</p>{% endfor %}</div></div>
+    <div class="col-lg-5"><div class="sc-panel w-100 mb-4" style="max-width:none"><h2 class="h5 fw-bold">Latest reviews</h2>
+      {% for r in recent_reviews %}<div class="py-2 border-top">{% include "partials/stars.html" with n=r.rating %} <span class="badge {{ r.badge_class }}">{{ r.get_sentiment_display }}</span><div class="small mt-1">{{ r.comment|default:"No comment"|truncatechars:90 }}</div><div class="small text-muted">{{ r.booking.service.title }}</div></div>
+      {% empty %}<p class="text-muted small mb-0">No reviews yet.</p>{% endfor %}</div>
+      {% include "partials/insights.html" %}</div>
+  </div>
+</div>
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}{% include "partials/chart_scripts.html" %}{% endblock %}

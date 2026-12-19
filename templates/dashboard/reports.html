@@ -1,0 +1,28 @@
+{% extends "dashboard/admin_base.html" %}
+{% block title %}Reports – ServiCon{% endblock %}
+{% block panel %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h1 class="h3 fw-bold mb-0">Reports</h1>
+  <a class="btn btn-sc-soft" href="?start={{ start|date:'Y-m-d' }}&end={{ end|date:'Y-m-d' }}&export=csv"><i class="bi bi-download"></i> Export CSV</a></div>
+<form class="row g-2 mb-4" method="get"><div class="col-auto"><label class="form-label small mb-0">From</label><input type="date" name="start" value="{{ start|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-auto"><label class="form-label small mb-0">To</label><input type="date" name="end" value="{{ end|date:'Y-m-d' }}" class="form-control"></div>
+  <div class="col-auto d-flex align-items-end"><button class="btn btn-sc">Update report</button></div></form>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-calendar-check" value=s.total label="Bookings" %}</div>
+  <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-check2-all" value=s.status.completed label="Completed" %}</div>
+  <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-currency-rupee" value=s.revenue|floatformat:"0" label="Completed value" %}</div>
+  <div class="col-6 col-lg-3">{% include "partials/stat.html" with icon="bi-star" value=s.avg_rating|default:"–" label="Avg rating" %}</div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-7"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Date-wise bookings</h2><div class="sc-chart"><canvas data-key="daily" data-type="line"></canvas></div></div></div>
+  <div class="col-lg-5"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Category-wise bookings</h2><div class="sc-chart"><canvas data-key="category" data-type="bar"></canvas></div></div></div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-6"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Category report</h2><table class="table table-sm"><thead><tr><th>Category</th><th>Bookings</th><th>Completed</th><th>Value</th></tr></thead>
+    {% for r in cat_rows %}<tr><td>{{ r.name }}</td><td>{{ r.total }}</td><td>{{ r.done }}</td><td>₹{{ r.rev|default:0|floatformat:"0" }}</td></tr>{% empty %}<tr><td colspan="4" class="text-muted">No data in this range.</td></tr>{% endfor %}</table></div></div>
+  <div class="col-lg-6"><div class="sc-panel w-100" style="max-width:none"><h2 class="h6 fw-bold">Top providers (completed work)</h2><table class="table table-sm"><thead><tr><th>Provider</th><th>Jobs</th><th>Value</th></tr></thead>
+    {% for r in provider_rows %}<tr><td>{{ r.name }}</td><td>{{ r.n }}</td><td>₹{{ r.rev|floatformat:"0" }}</td></tr>{% empty %}<tr><td colspan="3" class="text-muted">No completed jobs in this range.</td></tr>{% endfor %}</table></div></div>
+</div>
+{% include "partials/insights.html" with qs="start="|add:start.isoformat|add:"&end="|add:end.isoformat %}
+{{ chart|json_script:"chart-data" }}
+{% endblock %}
+{% block scripts %}{% include "partials/chart_scripts.html" %}{% endblock %}

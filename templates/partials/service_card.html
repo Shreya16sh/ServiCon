@@ -1,0 +1,13 @@
+<a href="{% url 'services:detail' s.pk %}" class="sc-card h-100 d-block text-decoration-none">
+  <div class="sc-card-top"><i class="bi {{ s.category.icon }}"></i></div>
+  <div class="p-3">
+    <div class="small text-sc fw-semibold">{{ s.category.name }}</div>
+    <h3 class="h6 fw-bold text-dark mt-1 mb-1">{{ s.title }}</h3>
+    <div class="small text-muted mb-3">{{ s.provider.business_name }}{% if s.provider.is_verified %} <i class="bi bi-patch-check-fill text-sc" title="Verified"></i>{% endif %} · {{ s.location }}</div>
+    {% if s.review_count %}<div class="small mb-2"><i class="bi bi-star-fill text-warning"></i> <strong>{{ s.avg_rating|floatformat:1 }}</strong> <span class="text-muted">({{ s.review_count }})</span></div>{% endif %}
+    <div class="d-flex justify-content-between align-items-end">
+      <span class="text-dark">from <strong class="fs-5">₹{{ s.price|floatformat:"-0" }}</strong></span>
+      <span class="small text-sc fw-semibold">View details</span>
+    </div>
+  </div>
+</a>
