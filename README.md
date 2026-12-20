@@ -45,56 +45,78 @@ Each feature has a built-in fallback. If the AI service is down or no key is set
 ### Customer pages
 
 Home
+
 <img width="627" height="325" alt="home" src="https://github.com/user-attachments/assets/d85b46ba-8631-4e84-9da9-a355c114531a" />
 Categories and services
+
 <img width="627" height="323" alt="categories" src="https://github.com/user-attachments/assets/c4d007a0-2622-424a-a40d-6ec93080e88b" />
+
 Service details and reviews
+
 <img width="627" height="327" alt="service-detail" src="https://github.com/user-attachments/assets/874e1526-d4b8-453c-81e5-7a0ee0dd245d" />
+
 Chat assistant
+
 <img width="627" height="329" alt="chatbot" src="https://github.com/user-attachments/assets/8fc77cd6-281f-45ad-9254-dacac81f74a4" />
 Login
+
 <img width="627" height="337" alt="login" src="https://github.com/user-attachments/assets/869b8954-d8d6-4e35-93b1-1ed8031e6bb0" />
+
 Sign up
+
 <img width="627" height="327" alt="signup" src="https://github.com/user-attachments/assets/bbca9d40-4172-482c-b2fc-6a4149d2e689" />
-|
+
 
 ### Admin dashboard
 
 Platform overview
+
 <img width="627" height="324" alt="admin-overview" src="https://github.com/user-attachments/assets/d584b761-2667-4101-b3b1-eb18e102a0dd" />
 
 
 Charts: bookings by status, per month and by category
+
 <img width="627" height="332" alt="admin-charts" src="https://github.com/user-attachments/assets/0a3af6bd-2596-411a-a99c-3ad86d6eb0b4" />
 
 
 AI insights
+
 <img width="627" height="325" alt="ai-insights" src="https://github.com/user-attachments/assets/fc31aa93-3c5c-4b28-aad1-68621d3ea6eb" />
 
 
 ### Reports
 
 Reports with date range
+
 <img width="627" height="325" alt="reports" src="https://github.com/user-attachments/assets/90bdea9b-30bc-4575-b580-25db517134e5" />
 
 
 Category report, top providers and AI insights
+
 <img width="627" height="331" alt="reports-ai" src="https://github.com/user-attachments/assets/5e380492-aa3e-457b-b364-a4f51575c51c" />
 
 
 ### Admin management
 
 All bookings
+
 <img width="627" height="324" alt="bookings" src="https://github.com/user-attachments/assets/9d380789-58cb-4ade-9382-a553fea45679" />
 Users
+
 <img width="627" height="324" alt="bookings" src="https://github.com/user-attachments/assets/069f748f-1466-4dd9-a908-8923e6534e30" />
 Providers
+
 <img width="627" height="322" alt="providers" src="https://github.com/user-attachments/assets/4ff5debf-8c65-4bc0-b509-a96e7b6f495b" />
 Categories
+
 <img width="627" height="323" alt="categories" src="https://github.com/user-attachments/assets/b4eeddc4-dcd7-433d-9cd3-6b4f641c80c8" />
+
 Review moderation
+
 <img width="627" height="330" alt="reviews" src="https://github.com/user-attachments/assets/50a0573f-10a5-4f3d-af15-6628b1ff1e9f" />
+
 Django admin
+
 <img width="627" height="328" alt="django-admin" src="https://github.com/user-attachments/assets/ecd88cdf-e0c5-49e7-8887-f0a5a7d14d50" />
 
 ## Tech stack
